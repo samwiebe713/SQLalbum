@@ -38,7 +38,8 @@ CREATE TABLE camera_settings (
     iso INT NOT NULL,
     f_stop FLOAT NOT NULL,
     shutter_speed FLOAT NOT NULL,
-    PRIMARY KEY (settings_id)
+    PRIMARY KEY (settings_id),
+    UNIQUE (iso, f_stop, shutter_speed)
 );
 
 CREATE TABLE province_state (
@@ -50,10 +51,11 @@ CREATE TABLE province_state (
 );
 
 CREATE TABLE city (
-    city_name VARCHAR(120),
+    city_name VARCHAR(120) NOT NULL,
     province_state_id INT NOT NULL,
     city_id INT NOT NULL,
-    PRIMARY KEY (city_id)
+    PRIMARY KEY (city_id),
+    UNIQUE (city_name, province_state_id)
 );
 
 CREATE TABLE location (
@@ -86,6 +88,8 @@ CREATE TABLE photo (
     camera_id INT NOT NULL,
     lens_id INT NOT NULL,
     settings_id INT NOT NULL,
+    tag VARCHAR(50),
+    orientation VARCHAR(50),
     PRIMARY KEY (photo_id),
     CHECK ((url IS NULL AND filepath IS NOT NULL)
         OR (url IS NOT NULL AND filepath IS NULL))
